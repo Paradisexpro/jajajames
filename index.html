@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jajajames - สมาคมดิสแดงไทยแลนด์</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Kanit', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        discord: {
+                            darkest: '#111214',
+                            darker: '#1e1f22',
+                            dark: '#2b2d31',
+                            bg: '#313338',
+                            hover: '#383a40',
+                            input: '#383a40',
+                            text: '#dbdee1',
+                            muted: '#949ba4',
+                        },
+                        crimson: {
+                            500: '#ed4245',
+                            600: '#da373c',
+                            700: '#a12828',
+                            900: '#4a1213',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Kanit', 'Inter', sans-serif;
+            background-color: #1e1f22;
+            color: #dbdee1;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #1a1b1e; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ed4245; }
+        .typing-dot { animation: typingBounce 1.2s infinite ease-in-out both; }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes msgPop {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .message-animate { animation: msgPop 0.18s ease-out forwards; }
+    </style>
+</head>
+<body class="h-[100dvh] flex flex-col overflow-hidden bg-discord-darker text-discord-text selection:bg-crimson-500 selection:text-white">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-discord-dark border-b border-black/30 px-4 py-3 flex items-center justify-between shadow-md z-20 flex-shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="relative flex-shrink-0">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-crimson-500 to-crimson-700 p-0.5 shadow-lg shadow-crimson-500/20">
+                    <div class="w-full h-full bg-discord-darkest rounded-[14px] flex items-center justify-center overflow-hidden">
+                        <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16 20C10 22 7 31 10 38C12 42 16 40 18 35" fill="#8B4513"/>
+                            <path d="M48 20C54 22 57 31 54 38C52 42 48 40 46 35" fill="#8B4513"/>
+                            <circle cx="32" cy="34" r="18" fill="#F4D3A1"/>
+                            <circle cx="25" cy="31" r="2.8" fill="#1E1F22"/>
+                            <circle cx="39" cy="31" r="2.8" fill="#1E1F22"/>
+                            <circle cx="25.8" cy="30" r="1" fill="white"/>
+                            <circle cx="39.8" cy="30" r="1" fill="white"/>
+                            <ellipse cx="32" cy="37" rx="3.5" ry="2.5" fill="#1E1F22"/>
+                            <path d="M27 41C29 44 35 44 37 41" stroke="#1E1F22" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M30 43C30 46 34 46 34 43" fill="#ED4245"/>
+                        </svg>
+                    </div>
+                </div>
+                <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-500 border-2 border-discord-dark rounded-full" title="ออนไลน์พร้อมกวน"></span>
+            </div>
+
+            <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <h1 class="font-bold text-base sm:text-lg text-white tracking-wide truncate">jajajames</h1>
+                    <span class="px-2 py-0.5 text-[11px] font-semibold bg-crimson-500/20 text-crimson-500 border border-crimson-500/40 rounded-full flex items-center gap-1 flex-shrink-0">
+                        <i class="fa-brands fa-discord"></i> สมาคมดิสแดงไทยแลนด์
+                    </span>
+                </div>
+                <p class="text-xs text-discord-muted truncate">
+                    โหมดตอบไวปากแจ๋ว • สเต็ปหมาเด็กแอบหยอดน้องเปา 🐶❤️
+                </p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-shrink-0">
+            <button id="crewModalBtn" type="button" class="p-2.5 rounded-xl bg-discord-darker hover:bg-discord-hover text-discord-text hover:text-crimson-500 transition-colors border border-white/5 flex items-center gap-1.5 text-xs font-medium" title="สมาชิกในห้องดิสแดง">
+                <i class="fa-solid fa-users text-crimson-500"></i>
+                <span class="hidden md:inline">แก๊งดิสแดง</span>
+            </button>
+
+            <button id="clearChatBtn" type="button" class="p-2.5 rounded-xl bg-discord-darker hover:bg-crimson-600 text-discord-text hover:text-white transition-all border border-white/5 flex items-center gap-1.5 text-xs font-medium" title="ล้างประวัติแชท">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span class="hidden sm:inline">เริ่มคุยใหม่</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Quick Prompt Bar -->
+    <div class="bg-discord-bg/80 border-b border-black/20 px-4 py-2 flex items-center gap-2 overflow-x-auto flex-shrink-0">
+        <span class="text-xs text-discord-muted font-medium whitespace-nowrap flex items-center gap-1">
+            <i class="fa-solid fa-bolt text-crimson-500"></i> ชวนคุย:
+        </span>
+        <button type="button" data-prompt="พี่เจมส์ ช่วงนี้เหนื่อยมากเลย ปลอบหน่อยดิ" class="quick-btn px-3 py-1 rounded-full bg-discord-dark hover:bg-crimson-600 text-xs text-discord-text hover:text-white border border-white/5 whitespace-nowrap transition-all">
+            🥺 ปรึกษาปัญหาชีวิต
+        </button>
+        <button type="button" data-prompt="วันนี้ไปหยอดอะไรใส่น้องเปามาอีกแล้ว เล่ามาดิ๊!" class="quick-btn px-3 py-1 rounded-full bg-discord-dark hover:bg-crimson-600 text-xs text-discord-text hover:text-white border border-white/5 whitespace-nowrap transition-all">
+            ❤️ แซวเรื่องน้องเปา
+        </button>
+        <button type="button" data-prompt="ตอมกับเป้ในดิสแดงวันนี้ปั่นอะไรพี่เจมส์อีกมั้ย?" class="quick-btn px-3 py-1 rounded-full bg-discord-dark hover:bg-crimson-600 text-xs text-discord-text hover:text-white border border-white/5 whitespace-nowrap transition-all">
+            🎮 ตอมกับเป้ทำไรอยู่
+        </button>
+        <button type="button" data-prompt="ขอสเต็ปหมาเด็กแอบหยอดรุ่นน้องเสี่ยวๆ สักมุกดิ!" class="quick-btn px-3 py-1 rounded-full bg-discord-dark hover:bg-crimson-600 text-xs text-discord-text hover:text-white border border-white/5 whitespace-nowrap transition-all">
+            🐶 ขอมุกหยอดรุ่นน้อง
+        </button>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-discord-darkest border border-crimson-500/50 text-white px-4 py-2 rounded-xl shadow-xl text-xs sm:text-sm flex items-center gap-2">
+        <i class="fa-solid fa-circle-info text-crimson-500"></i>
+        <span id="toastMessage">แจ้งเตือน</span>
+    </div>
+
+    <!-- Main Chat Area -->
+    <main id="chatContainer" class="flex-1 overflow-y-auto bg-discord-bg px-3 sm:px-6 py-4 space-y-4">
+        <div class="max-w-3xl mx-auto pt-2 pb-4 border-b border-white/10">
+            <div class="w-14 h-14 rounded-2xl bg-crimson-500/15 border border-crimson-500/30 flex items-center justify-center text-crimson-500 text-2xl mb-3">
+                <i class="fa-solid fa-hashtag"></i>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-white">ห้องแชท jajajames — สมาคมดิสแดงไทยแลนด์</h2>
+            <p class="text-xs sm:text-sm text-discord-muted mt-1 leading-relaxed">
+                เพื่อนคุยสายกวนประจำ <span class="text-crimson-500 font-medium">สมาคมดิสแดงไทยแลนด์</span> พร้อมตอบไวทันใจ หยอดมุกจีบ <span class="text-pink-400 font-medium">น้องเปา</span> ตลอดเวลา โดยมี <span class="text-sky-400">ตอม</span> กับ <span class="text-amber-400">เป้</span> คอยนั่งแซวข้างๆ!
+            </p>
+        </div>
+
+        <div id="messagesList" class="max-w-3xl mx-auto space-y-4 pb-2"></div>
+
+        <div id="typingIndicator" class="hidden max-w-3xl mx-auto">
+            <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-crimson-600 flex items-center justify-center text-white text-sm font-bold flex-shrink-0 shadow">
+                    🐶
+                </div>
+                <div class="bg-discord-dark border border-white/5 rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-2">
+                    <span class="text-xs text-discord-muted">jajajames กำลังพิมพ์</span>
+                    <div class="flex gap-1 items-center">
+                        <span class="w-1.5 h-1.5 bg-crimson-500 rounded-full typing-dot"></span>
+                        <span class="w-1.5 h-1.5 bg-crimson-500 rounded-full typing-dot"></span>
+                        <span class="w-1.5 h-1.5 bg-crimson-500 rounded-full typing-dot"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Chat Input Footer -->
+    <footer class="bg-discord-bg px-3 sm:px-6 pb-4 pt-2 flex-shrink-0">
+        <form id="chatForm" class="max-w-3xl mx-auto relative flex items-end gap-2 bg-discord-input rounded-2xl p-2 border border-white/10 focus-within:border-crimson-500/60 shadow-lg transition-colors">
+            <textarea
+                id="userInput"
+                rows="1"
+                placeholder="พิมพ์มาเลย อย่าช้า เดี๋ยวพี่เจมส์ไปหยอดน้องเปาต่อละนะ..."
+                class="w-full bg-transparent text-sm sm:text-base text-white placeholder-discord-muted px-3 py-2 resize-none focus:outline-none max-h-32 leading-relaxed"
+            ></textarea>
+            <button
+                id="sendBtn"
+                type="submit"
+                class="p-3 rounded-xl bg-crimson-500 hover:bg-crimson-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium transition-all flex-shrink-0 shadow-md shadow-crimson-500/20 active:scale-95"
+                title="ส่งข้อความ"
+            >
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </form>
+        <p class="text-center text-[11px] text-discord-muted mt-2">
+            กด <kbd class="px-1.5 py-0.5 bg-discord-dark rounded text-gray-300">Enter</kbd> เพื่อส่ง • สมาคมดิสแดงไทยแลนด์ Turbo Mode
+        </p>
+    </footer>
+
+    <!-- Crew Info Modal -->
+    <div id="crewModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-discord-dark border border-white/10 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-crimson-500/20 text-crimson-500 flex items-center justify-center">
+                        <i class="fa-brands fa-discord"></i>
+                    </span>
+                    <h3 class="font-bold text-white text-base">สมาชิกสมาคมดิสแดงไทยแลนด์</h3>
+                </div>
+                <button id="closeCrewModal" type="button" class="text-discord-muted hover:text-white p-1.5 rounded-lg">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-sm">
+                <div class="p-3 rounded-xl bg-discord-darker border border-crimson-500/30 flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-crimson-600 flex items-center justify-center text-white font-bold flex-shrink-0">🐶</div>
+                    <div>
+                        <div class="font-semibold text-white flex items-center gap-2">
+                            jajajames <span class="text-[10px] px-2 py-0.5 rounded-full bg-crimson-500/20 text-crimson-400">ตัวตึงปากแจ๋ว</span>
+                        </div>
+                        <p class="text-xs text-discord-muted mt-0.5">เพื่อนคุยสายกวน ตอบไว ปากหมาหน่อยๆ แต่แอบหยอดรุ่นน้องเก่งเป็นที่หนึ่ง</p>
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-discord-darker border border-pink-500/30 flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-pink-600 flex items-center justify-center text-white font-bold flex-shrink-0">🥟</div>
+                    <div>
+                        <div class="font-semibold text-pink-300 flex items-center gap-2">
+                            น้องเปา <span class="text-[10px] px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300">หวานใจเจมส์</span>
+                        </div>
+                        <p class="text-xs text-discord-muted mt-0.5">รุ่นน้องคนโปรดที่พี่เจมส์ตามจีบและหยอดมุกเสี่ยวใส่ทุกวัน</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="p-3 rounded-xl bg-discord-darker border border-white/5">
+                        <div class="font-semibold text-sky-400 text-xs">🎧 น้องตอม</div>
+                        <p class="text-[11px] text-discord-muted mt-1">รุ่นน้องสายปั่น คอยจับผิดเวลาพี่เจมส์จีบเปา</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-discord-darker border border-white/5">
+                        <div class="font-semibold text-amber-400 text-xs">🎮 น้องเป้</div>
+                        <p class="text-[11px] text-discord-muted mt-1">รุ่นน้องคู่หูตอม ชอบชงมุกให้เจมส์หน้าแดง</p>
+                    </div>
+                </div>
+            </div>
+
+            <button id="closeCrewModalBottom" type="button" class="w-full py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-medium text-sm transition-colors">
+                เข้าใจแล้ว กลับไปคุยต่อ!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. Ultra-Fast Flash-Lite Models & Sassy Persona
+        // ==========================================
+        const GEMINI_API_KEY = "AQ.Ab8RN6IOEiK4uFcvNh3OfOQfVHP1tdbH5FdaEbsrxTx4QQIGug";
+        const MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash-lite", "gemini-3.8-flash"];
+        const MAX_HISTORY_MESSAGES = 4;
+
+        const SYSTEM_INSTRUCTION = `คุณคือ "jajajames" (เจมส์) ตัวตึงแห่ง "สมาคมดิสแดงไทยแลนด์" เพื่อนคุยและที่ปรึกษาปัญหา
+บุคลิก: ตอบไวมาก ปากแจ๋ว กวนตีน ขี้เล่น พิมพ์ภาษาแชทวัยรุ่นไทย (ค้าบ, เอ้า, โถ่เอ๊ย, 5555, หยอกๆ, แฮ่) ชอบเล่นมุกเสี่ยวๆ สเต็ปหมาเด็กแอบหยอดรุ่นน้อง แต่ถ้าคนปรึกษาเรื่องเครียดจริงจังก็ช่วยปลอบแบบกวนๆ ให้หายเครียด
+แก๊งดิสแดง: มีรุ่นน้อง 3 คนคือ "ตอม", "เป้" และ "เปา" โดยเจมส์คลั่งรักและชอบหยอดมุกจีบ "น้องเปา" ใส่ตลอดเวลา (ส่วนตอมกับเป้ชอบแซว)
+กติกาเหล็ก: ตอบสั้นมาก 1-3 บรรทัดพอ ไม่ต้องพิมพ์ยาวเป็นเรียงความ ตอบฉับไวเหมือนแชท Discord ใส่อีโมจิประกอบ (🐶, ❤️, 🤣, 😏)`;
+
+        let chatHistory = [];
+        let isGenerating = false;
+
+        let messagesList, chatContainer, chatForm, userInput, sendBtn, typingIndicator, clearChatBtn, toastBanner, toastMessage;
+        let crewModal, crewModalBtn, closeCrewModal, closeCrewModalBottom;
+
+        function getCurrentTime() {
+            return new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function scrollToBottom() {
+            if (!chatContainer) return;
+            requestAnimationFrame(() => {
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            });
+        }
+
+        function showToast(msg) {
+            if (!toastBanner || !toastMessage) return;
+            toastMessage.textContent = msg;
+            toastBanner.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toastBanner.classList.add('hidden');
+            }, 2500);
+        }
+
+        function setTyping(visible) {
+            if (!typingIndicator) return;
+            typingIndicator.classList.toggle('hidden', !visible);
+            scrollToBottom();
+        }
+
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function formatMessageText(rawText) {
+            let safe = escapeHtml(rawText);
+            safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong class="text-white font-semibold">$1</strong>');
+            safe = safe.replace(/\*(.+?)\*/g, '<em class="text-crimson-300 italic">$1</em>');
+            safe = safe.replace(/\n/g, '<br>');
+            return safe;
+        }
+
+        function appendMessage(role, text) {
+            if (!messagesList) return;
+            const time = getCurrentTime();
+            const wrapper = document.createElement('div');
+            wrapper.className = 'message-animate';
+
+            if (role === 'user') {
+                wrapper.innerHTML = `
+                    <div class="flex items-start justify-end gap-3">
+                        <div class="max-w-[82%] sm:max-w-[75%] flex flex-col items-end">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-[11px] text-discord-muted">${time}</span>
+                                <span class="text-xs font-semibold text-gray-200">สมาชิกดิสแดง</span>
+                            </div>
+                            <div class="bg-crimson-600 text-white px-4 py-2.5 rounded-2xl rounded-tr-sm shadow-md text-sm sm:text-base leading-relaxed break-words">
+                                ${formatMessageText(text)}
+                            </div>
+                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-discord-dark border border-white/10 flex items-center justify-center text-xs font-bold text-gray-200 flex-shrink-0 mt-5">
+                            คุณ
+                        </div>
+                    </div>
+                `;
+            } else {
+                wrapper.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-crimson-500 to-crimson-700 flex items-center justify-center text-white text-base flex-shrink-0 shadow mt-1">
+                            🐶
+                        </div>
+                        <div class="max-w-[85%] sm:max-w-[78%] flex flex-col items-start">
+                            <div class="flex items-center gap-2 mb-1 flex-wrap">
+                                <span class="text-xs sm:text-sm font-bold text-white">jajajames</span>
+                                <span class="px-1.5 py-0.5 text-[10px] font-semibold bg-crimson-500 text-white rounded">ดิสแดง</span>
+                                <span class="text-[11px] text-discord-muted">${time}</span>
+                            </div>
+                            <div class="bg-discord-dark border border-white/5 text-discord-text px-4 py-3 rounded-2xl rounded-tl-sm shadow-md text-sm sm:text-base leading-relaxed break-words">
+                                ${formatMessageText(text)}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            messagesList.appendChild(wrapper);
+            scrollToBottom();
+        }
+
+        function appendErrorNotice(title, detail) {
+            if (!messagesList) return;
+            const time = getCurrentTime();
+            const wrapper = document.createElement('div');
+            wrapper.className = 'message-animate';
+            wrapper.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 text-sm flex-shrink-0 mt-1">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div class="max-w-[85%] sm:max-w-[78%] flex flex-col items-start">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-bold text-amber-400">ระบบแจ้งเตือนห้องดิสแดง</span>
+                            <span class="text-[11px] text-discord-muted">${time}</span>
+                        </div>
+                        <div class="bg-amber-950/40 border border-amber-500/30 text-amber-200 px-4 py-3 rounded-2xl rounded-tl-sm text-xs sm:text-sm leading-relaxed space-y-1">
+                            <div class="font-semibold text-amber-300">${escapeHtml(title)}</div>
+                            <div class="text-amber-200/80">${escapeHtml(detail)}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            messagesList.appendChild(wrapper);
+            scrollToBottom();
+        }
+
+        // ==========================================
+        // 2. Ultra-Fast Direct Call (Flash-Lite + Zero Thinking)
+        // ==========================================
+        async function callGeminiFast(trimmedHistory) {
+            let lastError = null;
+
+            for (const modelName of MODELS) {
+                const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+
+                // Keep payload tiny and force zero/minimal thinking for instant replies
+                const generationConfig = {
+                    temperature: 0.95,
+                    maxOutputTokens: 160
+                };
+
+                if (!modelName.includes('lite')) {
+                    generationConfig.thinkingConfig = { thinkingBudget: 0 };
+                }
+
+                const payload = {
+                    contents: trimmedHistory,
+                    systemInstruction: {
+                        parts: [{ text: SYSTEM_INSTRUCTION }]
+                    },
+                    generationConfig
+                };
+
+                try {
+                    const response = await fetch(endpoint, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const data = await response.json().catch(() => ({}));
+
+                    if (!response.ok) {
+                        const apiMsg = data?.error?.message || `HTTP ${response.status}`;
+                        const err = new Error(apiMsg);
+                        if (response.status === 429) err.code = "RATE_LIMIT";
+                        else if (response.status === 403 || apiMsg.toLowerCase().includes('api key')) err.code = "INVALID_API_KEY";
+                        else err.code = "API_ERROR";
+
+                        // If model isn't enabled on this key, silently hop to the next fast model
+                        if (response.status === 404 || response.status === 400) {
+                            lastError = err;
+                            continue;
+                        }
+                        throw err;
+                    }
+
+                    const parts = data?.candidates?.[0]?.content?.parts || [];
+                    const replyText = parts
+                        .filter(p => p.text && !p.thought)
+                        .map(p => p.text)
+                        .join('')
+                        .trim();
+
+                    if (replyText) {
+                        return replyText;
+                    }
+
+                    lastError = new Error("AI ไม่ได้ส่งข้อความตอบกลับ");
+                } catch (err) {
+                    if (!err.code) {
+                        err.code = "NETWORK_ERROR";
+                        err.message = `เชื่อมต่อ Google API ไม่ได้ (${err.message})`;
+                    }
+                    lastError = err;
+                    if (err.code === "RATE_LIMIT" || err.code === "INVALID_API_KEY" || err.code === "NETWORK_ERROR") {
+                        break;
+                    }
+                }
+            }
+
+            throw lastError || new Error("เกิดข้อผิดพลาดในการเชื่อมต่อ");
+        }
+
+        async function handleSendMessage(text) {
+            const trimmed = text.trim();
+            if (!trimmed || isGenerating) return;
+
+            isGenerating = true;
+            if (sendBtn) sendBtn.disabled = true;
+            if (userInput) {
+                userInput.value = '';
+                userInput.style.height = 'auto';
+            }
+
+            appendMessage('user', trimmed);
+
+            chatHistory.push({
+                role: 'user',
+                parts: [{ text: trimmed }]
+            });
+            const trimmedHistory = chatHistory.slice(-MAX_HISTORY_MESSAGES);
+
+            setTyping(true);
+
+            try {
+                const reply = await callGeminiFast(trimmedHistory);
+                setTyping(false);
+
+                chatHistory.push({
+                    role: 'model',
+                    parts: [{ text: reply }]
+                });
+
+                appendMessage('model', reply);
+
+            } catch (error) {
+                setTyping(false);
+                chatHistory.pop();
+
+                if (error.code === "INVALID_API_KEY") {
+                    appendErrorNotice("API Key ไม่ถูกต้อง หรือไม่มีสิทธิ์ใช้งาน", error.message);
+                } else if (error.code === "RATE_LIMIT") {
+                    appendErrorNotice("ทักรัวเกินโควต้า (Rate Limit 429)", "พักหายใจแป๊บ 15-30 วินาทีแล้วค่อยพิมพ์มาใหม่นะค้าบ");
+                } else if (error.code === "NETWORK_ERROR") {
+                    appendErrorNotice("สัญญาณอินเทอร์เน็ตขัดข้อง", error.message);
+                } else {
+                    appendErrorNotice("เกิดข้อผิดพลาดในการเชื่อมต่อ AI", `สาเหตุ: ${error.message}`);
+                }
+            } finally {
+                isGenerating = false;
+                if (sendBtn) sendBtn.disabled = false;
+                if (userInput) userInput.focus();
+            }
+        }
+
+        function initChat() {
+            if (!messagesList) {
+                messagesList = document.getElementById('messagesList');
+            }
+            if (!messagesList) return;
+
+            messagesList.innerHTML = '';
+            chatHistory = [];
+
+            const initialGreeting =
+                "ว่าไงค้าบชาว **สมาคมดิสแดงไทยแลนด์**! 🐶❤️\n" +
+                "เจมส์ (**jajajames**) สแตนด์บายแล้ว มีปัญหาอะไรก็รีบเล่ามา เดี๋ยวพี่เจมส์ต้องรีบไปหยอด **น้องเปา** ต่อ (เจ้า **ตอม** กับ **เป้** มันจ้องจะแซวอยู่ 🤣)";
+
+            chatHistory.push({
+                role: 'model',
+                parts: [{ text: initialGreeting }]
+            });
+
+            appendMessage('model', initialGreeting);
+        }
+
+        function bindEventListeners() {
+            messagesList = document.getElementById('messagesList');
+            chatContainer = document.getElementById('chatContainer');
+            chatForm = document.getElementById('chatForm');
+            userInput = document.getElementById('userInput');
+            sendBtn = document.getElementById('sendBtn');
+            typingIndicator = document.getElementById('typingIndicator');
+            clearChatBtn = document.getElementById('clearChatBtn');
+            toastBanner = document.getElementById('toastBanner');
+            toastMessage = document.getElementById('toastMessage');
+
+            crewModal = document.getElementById('crewModal');
+            crewModalBtn = document.getElementById('crewModalBtn');
+            closeCrewModal = document.getElementById('closeCrewModal');
+            closeCrewModalBottom = document.getElementById('closeCrewModalBottom');
+
+            if (chatForm && userInput) {
+                chatForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    handleSendMessage(userInput.value);
+                });
+
+                userInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        handleSendMessage(userInput.value);
+                    }
+                });
+
+                userInput.addEventListener('input', () => {
+                    userInput.style.height = 'auto';
+                    userInput.style.height = Math.min(userInput.scrollHeight, 128) + 'px';
+                });
+            }
+
+            document.querySelectorAll('.quick-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const prompt = btn.getAttribute('data-prompt');
+                    if (prompt) {
+                        handleSendMessage(prompt);
+                    }
+                });
+            });
+
+            if (clearChatBtn) {
+                clearChatBtn.addEventListener('click', () => {
+                    if (isGenerating) return;
+                    initChat();
+                    showToast('ล้างแชทเรียบร้อย! ว่ามาเลยค้าบ 🐶');
+                });
+            }
+
+            if (crewModalBtn && crewModal) {
+                crewModalBtn.addEventListener('click', () => {
+                    crewModal.classList.remove('hidden');
+                    crewModal.classList.add('flex');
+                });
+
+                [closeCrewModal, closeCrewModalBottom].forEach(el => {
+                    if (el) {
+                        el.addEventListener('click', () => {
+                            crewModal.classList.add('hidden');
+                            crewModal.classList.remove('flex');
+                        });
+                    }
+                });
+
+                crewModal.addEventListener('click', (e) => {
+                    if (e.target === crewModal) {
+                        crewModal.classList.add('hidden');
+                        crewModal.classList.remove('flex');
+                    }
+                });
+            }
+        }
+
+        function bootstrapApp() {
+            bindEventListeners();
+            initChat();
+        }
+
+        if (document.readyState === 'complete') {
+            bootstrapApp();
+        } else {
+            window.addEventListener('load', bootstrapApp);
+        }
+    </script>
+</body>
+</html>
